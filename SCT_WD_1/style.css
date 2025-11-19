@@ -1,0 +1,191 @@
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --nav-gradient-start: #4F46E5; /* indigo-600 */
+  --nav-gradient-end:   #3B82F6; /* blue-500 */
+  --nav-text: #F8FAFC;          /* soft white */
+  --nav-hover-start: #6366F1;    /* indigo-400 */
+  --nav-hover-end:   #60A5FA;    /* blue-400 */
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* Page background (use the generated image; rename to bg.jpg or change URL) */
+body{
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* put your generated file in project root and name bg.jpg */
+  background-image: url('bg.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #0f172a;
+}
+
+/* subtle overlay so content remains readable on bright backgrounds */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15,23,42,0.08), rgba(15,23,42,0.12));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+.navbar{
+  position: relative;
+  z-index: 20; /* above the page overlay */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 12px;
+
+  /* main gradient */
+  /* background: linear-gradient(90deg, var(--nav-gradient-start), var(--nav-gradient-end)); */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 63, 138, 0.85),
+      rgba(10, 167, 213, 0.85)
+    );
+  color: var(--nav-text);
+  box-shadow: 0 6px 18px rgba(12, 18, 36, 0.12);
+}
+
+/* nav lists */
+.nav-left, .nav-right {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* brand */
+.brand{
+  color: var(--nav-text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+/* nav links */
+.nav-right a, .sidebar a {
+  color: var(--nav-text);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  transition: background 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+/* default link state: slight glass */
+.nav-right a {
+  background: transparent;
+}
+
+/* hover: gradient button + white text */
+.nav-right a:hover,
+.sidebar a:hover,
+.nav-right a:focus {
+  /* background: linear-gradient(90deg, var(--nav-hover-start), var(--nav-hover-end)); */
+    background: linear-gradient(90deg, #0A57C8, #10C3F5);
+    color: #ffffff;
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+    color: #ffffff;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* icon button styles */
+.iconBtn {
+  background: transparent;
+  border: none;
+  color: rgba(201,201,201,1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.iconBtn:focus { outline: 2px solid rgba(255,255,255,0.12); }
+
+/* hide certain items on mobile */
+.hideOnMobile { display: inline-flex; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 280px;
+  max-width: 92%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px;
+  transform: translateX(110%); /* hidden by default */
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px);
+  box-shadow: -12px 0 30px rgba(4,6,23,0.4);
+  color: var(--nav-text);
+}
+
+/* open state */
+.sidebar.open { transform: translateX(0); }
+
+/* close icon */
+.closeIcon {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: rgba(201,201,201,1);
+  padding: 6px;
+  cursor: pointer;
+}
+
+/* sidebar links layout */
+.sidebar-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sidebar-links a {
+  padding: 12px 10px;
+  border-radius: 8px;
+  display: block;
+  color: var(--nav-text);
+}
+
+/* overlay when sidebar is open */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(2,6,23,0.45);
+  transition: opacity 200ms ease;
+}
+
+/* responsive */
+@media (max-width: 800px) {
+  .hideOnMobile { display: none; }
+  .menuIcon { display: inline-flex; }
+}
+
+@media (min-width: 801px) {
+  .menuIcon { display: none; }
+  .sidebar { display: none; }
+}
